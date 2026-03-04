@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcus Elliot — Business Coach & Strategic Advisor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg:         #fafaf8;
+      --bg2:        #f4f1ec;
+      --bg3:        #ffffff;
+      --navy:       #1a3a6b;
+      --navy2:      #2a5298;
+      --navy-light: #e8eef8;
+      --gold:       #c9a84c;
+      --gold2:      #e2c97e;
+      --text:       #1a1f2e;
+      --muted:      #6b7280;
+      --border:     rgba(26,58,107,0.13);
+      --border2:    rgba(26,58,107,0.07);
+      --shadow:     0 4px 24px rgba(26,58,107,0.08);
+      --shadow-lg:  0 20px 60px rgba(26,58,107,0.14);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── TRANSPARENT NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: transparent;
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      padding: 1rem 3rem;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 rgba(26,58,107,0.07), 0 4px 20px rgba(26,58,107,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: #fff; text-decoration: none; letter-spacing: 1px;
+      transition: color 0.4s;
+    }
+    nav.scrolled .nav-logo { color: var(--navy); }
+    .nav-logo span { color: var(--gold2); }
+    nav.scrolled .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    .nav-links a {
+      font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.88); text-decoration: none;
+      position: relative; padding-bottom: 4px;
+      transition: color 0.3s;
+    }
+
+    nav.scrolled .nav-links a { color: var(--muted); }
+
+    .nav-links a::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; width: 0; height: 1.5px;
+      background: var(--gold); transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+    nav.scrolled .nav-links a:hover { color: var(--navy); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--navy);
+      background: rgba(255,255,255,0.95);
+      padding: 0.65rem 1.6rem; border-radius: 50px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      transition: all 0.3s;
+    }
+
+    nav.scrolled .nav-cta {
+      background: var(--navy); color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 4px 20px rgba(26,58,107,0.28);
+    }
+
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 9rem 3rem 5rem;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1920&q=85');
+      background-size: cover;
+      background-position: center 30%;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(8,20,50,0.85) 0%,
+        rgba(18,42,85,0.75) 45%,
+        rgba(26,58,107,0.60) 100%
+      );
+    }
+
+    .hero-content {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem; align-items: center;
+      position: relative; z-index: 2; width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold2); margin-bottom: 1.4rem;
+    }
+    .hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--gold2); }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.2vw, 5.4rem);
+      font-weight: 600; line-height: 1.05;
+      color: #fff; margin-bottom: 1.6rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold2); }
+
+    .hero-desc {
+      font-size: 1.05rem; color: rgba(255,255,255,0.82);
+      line-height: 1.85; max-width: 500px; margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.95rem 2.2rem; border-radius: 50px;
+      background: var(--gold); color: #1a1006;
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(201,168,76,0.45);
+      transition: all 0.3s;
+    }
+    .btn-gold:hover { background: var(--gold2); transform: translateY(-3px); box-shadow: 0 14px 40px rgba(201,168,76,0.6); }
+
+    .btn-ghost-white {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.95rem 2.2rem; border-radius: 50px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff; font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      text-decoration: none; backdrop-filter: blur(8px);
+      transition: all 0.3s;
+    }
+    .btn-ghost-white:hover { background: rgba(255,255,255,0.22); transform: translateY(-3px); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem;
+      margin-top: 3rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 700;
+      color: var(--gold2); line-height: 1;
+    }
+    .hero-stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem; }
+
+    /* Hero right floating card */
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 22px; padding: 2rem;
+      backdrop-filter: blur(18px);
+      display: flex; flex-direction: column; gap: 1.2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .hc-label {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--gold2);
+    }
+    .hc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem; font-weight: 600; color: #fff; line-height: 1.25;
+    }
+    .hc-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .hc-item {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 0.82rem; color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 0.7rem 1rem;
+    }
+    .hc-item i { color: var(--gold2); font-size: 0.85rem; width: 16px; }
+    .hc-divider { height: 1px; background: rgba(255,255,255,0.12); }
+    .hc-avail { display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; font-weight: 600; color: #7fffb8; }
+    .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #7fffb8; box-shadow: 0 0 10px rgba(127,255,184,0.8); animation: glow 2s ease-in-out infinite; }
+    @keyframes glow { 0%,100%{ box-shadow: 0 0 6px rgba(127,255,184,0.8); } 50%{ box-shadow: 0 0 18px rgba(127,255,184,1); } }
+
+    /* ── TRUST BAR ── */
+    .trust-bar { background: var(--navy); padding: 1.3rem 3rem; }
+    .trust-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .trust-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.78); }
+    .trust-item i { color: var(--gold2); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 3rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--navy2); margin-bottom: 1rem;
+    }
+    .section-eyebrow::before { content:''; width:24px; height:1.5px; background:var(--gold); }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 600; color: var(--navy);
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-sub { font-size: 0.95rem; color: var(--muted); line-height: 1.8; max-width: 540px; }
+
+    /* ── ABOUT ── */
+    #about {
+      background: #fff;
+      position: relative; overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 5rem; align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative; border-radius: 22px;
+      overflow: hidden; box-shadow: var(--shadow-lg);
+      aspect-ratio: 3/4;
+    }
+
+    .about-img-inner {
+      width: 100%; height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=85');
+      background-size: cover; background-position: center top;
+    }
+
+    .about-img-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,58,107,0.45) 0%, transparent 55%);
+    }
+
+    .about-quote-block {
+      position: absolute; bottom: 1.8rem; left: 1.5rem; right: 1.5rem;
+      z-index: 2;
+      background: rgba(255,255,255,0.97);
+      border-radius: 16px; padding: 1.3rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(26,58,107,0.15);
+      border-left: 4px solid var(--gold);
+    }
+    .aqb-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem; font-style: italic;
+      color: var(--navy); line-height: 1.65; margin-bottom: 0.5rem;
+    }
+    .aqb-author { font-size: 0.65rem; color: var(--gold); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+    .about-text { display: flex; flex-direction: column; gap: 1.5rem; }
+    .about-bio { font-size: 0.95rem; color: var(--muted); line-height: 1.9; border-left: 3px solid rgba(201,168,76,0.4); padding-left: 1.2rem; }
+
+    .about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+
+    .pillar {
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius: 16px; padding: 1.1rem 1.2rem;
+      transition: all 0.3s;
+    }
+    .pillar:hover { background: var(--navy-light); border-color: var(--border); transform: translateY(-3px); box-shadow: var(--shadow); }
+    .pillar-icon { color: var(--navy2); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .pillar-name { font-size: 0.82rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+    .pillar-desc { font-size: 0.7rem; color: var(--muted); line-height: 1.5; }
+
+    .btn-navy {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.95rem 2.2rem; border-radius: 50px;
+      background: var(--navy); color: #fff;
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(26,58,107,0.28);
+      transition: all 0.3s;
+    }
+    .btn-navy:hover { background: var(--navy2); transform: translateY(-3px); box-shadow: 0 14px 40px rgba(26,58,107,0.4); }
+
+    /* ── SERVICES ── */
+    #services {
+      position: relative; overflow: hidden;
+    }
+
+    #services::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80');
+      background-size: cover; background-position: center;
+      background-attachment: fixed;
+      opacity: 0.04;
+    }
+
+    .services-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--border2);
+      border-radius: 22px; padding: 2.2rem 2rem;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.4s;
+    }
+
+    .service-card::after {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--navy), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--border); }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .sc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem; font-weight: 700;
+      color: var(--navy-light); line-height: 1; margin-bottom: 1rem;
+    }
+
+    .sc-icon-wrap {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--navy-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      transition: background 0.3s;
+    }
+    .service-card:hover .sc-icon-wrap { background: var(--navy); }
+    .sc-icon { color: var(--navy2); font-size: 1.2rem; transition: color 0.3s; }
+    .service-card:hover .sc-icon { color: #fff; }
+
+    .sc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem; font-weight: 600;
+      color: var(--navy); margin-bottom: 0.8rem;
+    }
+
+    .sc-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.4rem; }
+
+    .sc-list { display: flex; flex-direction: column; gap: 0.45rem; }
+    .sc-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.76rem; color: var(--text); }
+    .sc-item::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+
+    /* ── RESULTS ── */
+    #results {
+      position: relative; overflow: hidden;
+    }
+
+    .results-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&q=85');
+      background-size: cover; background-position: center 20%;
+      background-attachment: fixed;
+    }
+
+    .results-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,24,55,0.92), rgba(26,58,107,0.88));
+    }
+
+    #results .container { position: relative; z-index: 1; }
+    #results .section-eyebrow { color: var(--gold2); }
+    #results .section-eyebrow::before { background: var(--gold2); }
+    #results .section-title { color: #fff; }
+    #results .section-title em { color: var(--gold2); }
+    #results .section-sub { color: rgba(255,255,255,0.62); max-width: 100%; }
+
+    .results-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+
+    .results-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; overflow: hidden;
+      margin-bottom: 3.5rem;
+    }
+
+    .result-item {
+      background: rgba(255,255,255,0.06);
+      padding: 2.5rem 2rem; text-align: center;
+      backdrop-filter: blur(6px);
+      transition: background 0.3s;
+    }
+    .result-item:hover { background: rgba(255,255,255,0.12); }
+    .result-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 700;
+      color: var(--gold2); line-height: 1; margin-bottom: 0.5rem;
+    }
+    .result-label { font-size: 0.75rem; color: rgba(255,255,255,0.62); line-height: 1.5; }
+
+    .testi-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.2rem; }
+
+    .testi-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 18px; padding: 2rem;
+      backdrop-filter: blur(12px);
+      transition: background 0.3s;
+    }
+    .testi-card:hover { background: rgba(255,255,255,0.13); }
+    .testi-quote { font-size: 3.5rem; color: rgba(201,168,76,0.28); font-family: Georgia, serif; line-height: 1; margin-bottom: 0.4rem; }
+    .testi-text { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.8; font-style: italic; margin-bottom: 1.4rem; }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold2)); display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 700; color: #1a1006; }
+    .testi-name { font-size: 0.85rem; font-weight: 600; color: #fff; }
+    .testi-role { font-size: 0.68rem; color: var(--gold2); }
+    .testi-stars { margin-left: auto; color: var(--gold2); font-size: 0.8rem; letter-spacing: 2px; }
+
+    /* ── PROCESS ── */
+    #process { background: #fff; }
+
+    .process-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 1.4rem;
+    }
+
+    .process-step {
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius: 22px; padding: 2.2rem 1.8rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .process-step:hover {
+      background: var(--navy-light);
+      border-color: var(--border);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .ps-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 700;
+      color: rgba(26,58,107,0.07); line-height: 1; margin-bottom: 0.6rem;
+    }
+
+    .ps-icon-wrap {
+      width: 54px; height: 54px; border-radius: 16px;
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem; transition: all 0.3s;
+    }
+    .process-step:hover .ps-icon-wrap { background: var(--navy); }
+    .ps-icon { color: var(--navy2); font-size: 1.2rem; transition: color 0.3s; }
+    .process-step:hover .ps-icon { color: #fff; }
+
+    .ps-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600;
+      color: var(--navy); margin-bottom: 0.6rem;
+    }
+    .ps-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.75; }
+
+    /* ── CTA ── */
+    #cta {
+      position: relative; overflow: hidden;
+      text-align: center;
+    }
+
+    #cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1920&q=80');
+      background-size: cover; background-position: center;
+      background-attachment: fixed;
+      opacity: 0.06;
+    }
+
+    #cta::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(250,250,248,0.97), rgba(244,241,236,0.97));
+    }
+
+    #cta .container { position: relative; z-index: 1; }
+
+    .cta-inner {
+      max-width: 720px; margin: 0 auto;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 1.5rem;
+    }
+
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      font-weight: 600; line-height: 1.1; color: var(--navy);
+    }
+    .cta-title em { font-style: italic; color: var(--gold); }
+    .cta-sub { font-size: 1rem; color: var(--muted); line-height: 1.85; max-width: 560px; }
+
+    .cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+    .btn-outline-navy {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 1rem 2.4rem; border-radius: 50px;
+      background: transparent;
+      border: 2px solid var(--navy);
+      color: var(--navy); font-size: 0.85rem;
+      font-weight: 700; letter-spacing: 0.8px;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-outline-navy:hover { background: var(--navy-light); transform: translateY(-3px); }
+
+    .btn-navy-lg {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 1rem 2.4rem; border-radius: 50px;
+      background: var(--navy); color: #fff;
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(26,58,107,0.3);
+      transition: all 0.3s;
+    }
+    .btn-navy-lg:hover { background: var(--navy2); transform: translateY(-3px); box-shadow: 0 14px 40px rgba(26,58,107,0.45); }
+
+    .cta-trust-row { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .cta-trust-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; color: var(--muted); }
+    .cta-trust-item i { color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 2.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:700; color:#fff; }
+    .footer-logo span { color: var(--gold2); }
+    .footer-copy { font-size:0.68rem; color:rgba(255,255,255,0.45); }
+    .footer-credit { font-size:0.65rem; color:rgba(255,255,255,0.4); text-align:right; }
+    .footer-credit span { color: var(--gold2); font-weight:700; }
+
+    /* ── FADE UP ── */
+    .fade-up { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 5rem 1.5rem; }
+      .hero-content { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: repeat(2,1fr); }
+      .testi-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: repeat(2,1fr); }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .trust-inner { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TRANSPARENT NAV -->
+  <nav id="mainNav">
+    <a href="#home" class="nav-logo">Marcus <span>Elliot</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#process">Process</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Work With Me</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text fade-up">
+        <div class="hero-eyebrow">Business Strategy & Executive Coaching</div>
+        <h1 class="hero-title">Build a Business<br>That Works <em>Without</em><br>You.</h1>
+        <p class="hero-desc">I help ambitious entrepreneurs break through revenue plateaus, build scalable systems, and lead with clarity — so your business grows even when you step back.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn-gold"><i class="fas fa-calendar-check"></i> Book a Strategy Call</a>
+          <a href="#results" class="btn-ghost-white">See Client Results</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hero-stat-num">200+</div><div class="hero-stat-label">Businesses Transformed</div></div>
+          <div><div class="hero-stat-num">$40M+</div><div class="hero-stat-label">Revenue Generated</div></div>
+          <div><div class="hero-stat-num">12yr</div><div class="hero-stat-label">Coaching Experience</div></div>
+        </div>
+      </div>
+      <div class="hero-card fade-up" style="transition-delay:0.2s">
+        <div class="hc-label">✦ What You'll Gain</div>
+        <div class="hc-title">Your Business.<br>Fully Optimized.</div>
+        <div class="hc-list">
+          <div class="hc-item"><i class="fas fa-chart-line"></i> 3× average revenue growth in 90 days</div>
+          <div class="hc-item"><i class="fas fa-cogs"></i> Scalable systems that run without you</div>
+          <div class="hc-item"><i class="fas fa-users"></i> High-performance team leadership skills</div>
+          <div class="hc-item"><i class="fas fa-brain"></i> Strategic clarity on every major decision</div>
+        </div>
+        <div class="hc-divider"></div>
+        <div class="hc-avail"><div class="avail-dot"></div> Currently accepting new clients — limited spots</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-inner">
+      <div class="trust-item"><i class="fas fa-check-circle"></i> 200+ Businesses Coached</div>
+      <div class="trust-item"><i class="fas fa-check-circle"></i> $40M+ Revenue Generated</div>
+      <div class="trust-item"><i class="fas fa-check-circle"></i> 3.2× Average Growth</div>
+      <div class="trust-item"><i class="fas fa-check-circle"></i> 98% Client Satisfaction</div>
+      <div class="trust-item"><i class="fas fa-check-circle"></i> Results in 90 Days</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap fade-up">
+          <div class="about-img-inner"></div>
+          <div class="about-quote-block">
+            <div class="aqb-text">"I don't teach theory. I install systems that actually work — then hold you accountable until they do."</div>
+            <div class="aqb-author">— Marcus Elliot</div>
+          </div>
+        </div>
+        <div class="about-text fade-up" style="transition-delay:0.15s">
+          <div>
+            <div class="section-eyebrow">About Marcus</div>
+            <h2 class="section-title">The Strategist<br>Behind the <em>Growth.</em></h2>
+          </div>
+          <p class="about-bio">After spending a decade scaling three companies from startup to seven figures, I realized the real bottleneck was never the market — it was the systems, team, and mindset of the person at the top. That's why I coach. I work with entrepreneurs who are ready to stop being the biggest bottleneck in their own business.</p>
+          <div class="about-pillars">
+            <div class="pillar"><div class="pillar-icon"><i class="fas fa-chess"></i></div><div class="pillar-name">Strategic Clarity</div><div class="pillar-desc">Clear direction aligning every decision with your long-term vision.</div></div>
+            <div class="pillar"><div class="pillar-icon"><i class="fas fa-cogs"></i></div><div class="pillar-name">Systems Thinking</div><div class="pillar-desc">Scalable systems that run without your constant involvement.</div></div>
+            <div class="pillar"><div class="pillar-icon"><i class="fas fa-users"></i></div><div class="pillar-name">Team Leadership</div><div class="pillar-desc">Build and lead high-performance teams that deliver results.</div></div>
+            <div class="pillar"><div class="pillar-icon"><i class="fas fa-chart-line"></i></div><div class="pillar-name">Revenue Growth</div><div class="pillar-desc">Proven frameworks to break through revenue plateaus fast.</div></div>
+          </div>
+          <a href="#cta" class="btn-navy" style="align-self:flex-start"><i class="fas fa-arrow-right"></i> Work With Marcus</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header fade-up">
+        <div class="section-eyebrow">What I Offer</div>
+        <h2 class="section-title">Coaching Programs<br>Built for <em>Results.</em></h2>
+        <p class="section-sub" style="margin:0 auto;">Every program is tailored to where you are right now — and engineered to get you where you want to be.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <div class="sc-num">01</div>
+          <div class="sc-icon-wrap"><i class="fas fa-user-tie sc-icon"></i></div>
+          <div class="sc-title">1-on-1 Executive Coaching</div>
+          <div class="sc-desc">Weekly private sessions focused on your biggest strategic challenges — with direct, no-nonsense guidance that gets results fast.</div>
+          <div class="sc-list">
+            <div class="sc-item">Weekly 60-minute strategy sessions</div>
+            <div class="sc-item">Personalized growth roadmap</div>
+            <div class="sc-item">Direct access via messaging</div>
+            <div class="sc-item">Quarterly business audit</div>
+          </div>
+        </div>
+        <div class="service-card fade-up" style="transition-delay:0.1s">
+          <div class="sc-num">02</div>
+          <div class="sc-icon-wrap"><i class="fas fa-rocket sc-icon"></i></div>
+          <div class="sc-title">Business Systems Sprint</div>
+          <div class="sc-desc">A 90-day intensive to install the core systems your business needs to scale — operations, hiring, and revenue frameworks built in.</div>
+          <div class="sc-list">
+            <div class="sc-item">Full operations audit & redesign</div>
+            <div class="sc-item">SOPs & delegation frameworks</div>
+            <div class="sc-item">Hiring & onboarding systems</div>
+            <div class="sc-item">Revenue pipeline optimization</div>
+          </div>
+        </div>
+        <div class="service-card fade-up" style="transition-delay:0.2s">
+          <div class="sc-num">03</div>
+          <div class="sc-icon-wrap"><i class="fas fa-users sc-icon"></i></div>
+          <div class="sc-title">Mastermind Group</div>
+          <div class="sc-desc">Join a curated group of 8–12 high-growth entrepreneurs for monthly deep-dives, accountability, and peer-level insights.</div>
+          <div class="sc-list">
+            <div class="sc-item">Monthly full-day group sessions</div>
+            <div class="sc-item">Peer advisory board structure</div>
+            <div class="sc-item">Private community access</div>
+            <div class="sc-item">Annual live retreat included</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="results-bg"></div>
+    <div class="results-overlay"></div>
+    <div class="container">
+      <div class="results-header fade-up">
+        <div class="section-eyebrow">Client Results</div>
+        <h2 class="section-title">Numbers That<br>Speak for <em>Themselves.</em></h2>
+        <p class="section-sub">Real businesses. Real results. No fluff.</p>
+      </div>
+      <div class="results-grid fade-up" style="transition-delay:0.1s">
+        <div class="result-item"><div class="result-num">200+</div><div class="result-label">Business Owners Coached</div></div>
+        <div class="result-item"><div class="result-num">$40M+</div><div class="result-label">Client Revenue Generated</div></div>
+        <div class="result-item"><div class="result-num">3.2×</div><div class="result-label">Average Revenue Growth</div></div>
+        <div class="result-item"><div class="result-num">90d</div><div class="result-label">Avg. Time to First Results</div></div>
+      </div>
+      <div class="testi-grid fade-up" style="transition-delay:0.2s">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Marcus didn't just give me a plan — he completely rewired how I think about my business. In 90 days we went from $28K to $74K monthly recurring. The systems he built are still running today.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">J.R</div>
+            <div><div class="testi-name">James R.</div><div class="testi-role">E-Commerce Founder</div></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-text">I was working 70 hours a week and going backwards. Marcus helped me identify the three things killing my growth — we fixed them in 30 days. Now I work less and earn more. It sounds cliché but it's true.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">S.K</div>
+            <div><div class="testi-name">Sandra K.</div><div class="testi-role">Marketing Consultant</div></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="container">
+      <div class="process-header fade-up">
+        <div class="section-eyebrow">How It Works</div>
+        <h2 class="section-title">A Clear Path to<br><em>Measurable</em> Growth.</h2>
+        <p class="section-sub" style="margin:0 auto;">No fluff. No vague advice. A four-step process designed for real, lasting results.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step fade-up">
+          <div class="ps-num">01</div>
+          <div class="ps-icon-wrap"><i class="fas fa-search ps-icon"></i></div>
+          <div class="ps-title">Discovery Call</div>
+          <div class="ps-desc">We map your current situation, identify core bottlenecks, and determine if we're the right fit for each other.</div>
+        </div>
+        <div class="process-step fade-up" style="transition-delay:0.1s">
+          <div class="ps-num">02</div>
+          <div class="ps-icon-wrap"><i class="fas fa-map ps-icon"></i></div>
+          <div class="ps-title">Strategic Roadmap</div>
+          <div class="ps-desc">I build a custom 90-day growth plan specific to your business, goals, and fastest path to your next revenue milestone.</div>
+        </div>
+        <div class="process-step fade-up" style="transition-delay:0.2s">
+          <div class="ps-num">03</div>
+          <div class="ps-icon-wrap"><i class="fas fa-rocket ps-icon"></i></div>
+          <div class="ps-title">Execution & Coaching</div>
+          <div class="ps-desc">Weekly sessions, direct accountability, and real-time problem solving as we implement the strategy together.</div>
+        </div>
+        <div class="process-step fade-up" style="transition-delay:0.3s">
+          <div class="ps-num">04</div>
+          <div class="ps-icon-wrap"><i class="fas fa-infinity ps-icon"></i></div>
+          <div class="ps-title">Scale & Sustain</div>
+          <div class="ps-desc">We lock in results, build systems to sustain them, and set the foundation for the next stage of your growth.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-inner fade-up">
+        <div class="section-eyebrow" style="justify-content:center">Ready to Scale?</div>
+        <h2 class="cta-title">Your Next Level<br>Starts With One <em>Call.</em></h2>
+        <p class="cta-sub">Book a complimentary 30-minute strategy session. We'll identify your top growth opportunity and map the fastest path to it — no pitch, no pressure.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn-navy-lg"><i class="fas fa-calendar-check"></i> Book Your Free Call</a>
+          <a href="mailto:marcus@example.com" class="btn-outline-navy"><i class="fas fa-envelope"></i> Send a Message</a>
+        </div>
+        <div class="cta-trust-row">
+          <div class="cta-trust-item"><i class="fas fa-check"></i> No commitment required</div>
+          <div class="cta-trust-item"><i class="fas fa-check"></i> 30-minute session</div>
+          <div class="cta-trust-item"><i class="fas fa-check"></i> Immediate clarity guaranteed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Marcus <span>Elliot</span></div>
+    <div class="footer-copy">© 2026 Marcus Elliot Coaching · All Rights Reserved</div>
+    <div class="footer-credit">Designed & Built by <span>Michael de Leon</span></div>
+  </footer>
+
+  <script>
+    // Transparent nav → solid on scroll
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Fade-up on scroll
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
